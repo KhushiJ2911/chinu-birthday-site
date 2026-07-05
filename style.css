@@ -68,6 +68,21 @@ button:focus-visible,
   object-position: center;
 }
 
+.closing-video{
+  padding: 0;
+  overflow: hidden;
+  background: #1c1512;
+}
+
+.closing-video-bg{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 .intro-vignette{
   position: absolute;
   inset: 0;
@@ -465,7 +480,7 @@ button:focus-visible,
   width: 78px;
   height: 54px;
   border-radius: 4px;
-  background: linear-gradient(160deg, #f8e2d6 0%, #eec7ba 100%);
+  background: linear-gradient(160deg, #cda06c 0%, #8f6339 100%);
   box-shadow: 0 14px 26px -10px rgba(20, 14, 10, 0.55);
 }
 
@@ -484,7 +499,7 @@ button:focus-visible,
   left: 3px;
   right: 3px;
   height: 32px;
-  background: linear-gradient(160deg, #fbe9df, #f0cfc2);
+  background: linear-gradient(160deg, #dcb27f, #a97c4f);
   clip-path: polygon(0% 100%, 50% 4%, 100% 100%);
   box-shadow: 0 6px 10px -6px rgba(20, 14, 10, 0.35);
 }
@@ -663,13 +678,45 @@ button:focus-visible,
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 2;
-  width: min(80vw, 900px);
-  height: min(70vh, 620px);
-  border-radius: 18px;
-  background: rgba(255, 253, 249, 0.22);
-  border: 1px solid rgba(255, 253, 249, 0.35);
-  backdrop-filter: blur(3px);
+  width: min(88vw, 620px);
+  max-height: 80vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background: rgba(255, 253, 249, 0.95);
+  border: 1px solid rgba(74, 55, 43, 0.12);
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5);
+  padding: 2.4rem 2.2rem;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.letter-card p{
+  margin: 0 0 1rem;
+}
+
+.letter-card p:last-child{
+  margin-bottom: 0;
+}
+
+.letter-note-open{
+  font-family: var(--font-script);
+  font-weight: 600;
+  font-size: 1.7rem;
+  color: var(--dusty-rose-deep);
+  margin-bottom: 0.6rem !important;
+}
+
+.letter-note-close{
+  font-family: var(--font-script);
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--dusty-rose-deep);
+  text-align: right;
+  line-height: 1.4;
+  margin-top: 1.5rem !important;
 }
 
 /* ===================== "STILL IN THERE" REVEAL OVERLAY ===================== */

@@ -32,6 +32,17 @@ if (introVideo) {
   }
 }
 
+// ===================== CLOSING VIDEO =====================
+const closingVideo = document.querySelector(".closing-video-bg");
+if (closingVideo) {
+  if (prefersReducedMotion) {
+    closingVideo.removeAttribute("loop");
+    closingVideo.pause();
+  } else {
+    closingVideo.play().catch(() => {});
+  }
+}
+
 // ===================== LETTER OVERLAY =====================
 const envelopeHotspot = document.getElementById("envelopeHotspot");
 const letterOverlay = document.getElementById("letterOverlay");
