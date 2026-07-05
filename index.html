@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Chinu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Caveat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20260706b">
+</head>
+<body>
+
+  <!-- ===================== OPENING INTRO VIDEO ===================== -->
+  <section id="intro" class="section intro-video">
+    <video
+      class="intro-video-bg"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true">
+      <source src="videos/butterfly-intro.mp4" type="video/mp4">
+    </video>
+    <div class="intro-vignette" aria-hidden="true"></div>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <button class="scroll-cue" id="scrollCue" aria-label="Scroll to the next section">
+      <span>keep going</span>
+      <svg width="18" height="26" viewBox="0 0 18 26" fill="none" aria-hidden="true">
+        <path d="M9 1V23M9 23L2 16M9 23L16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </section>
+
+  <!-- ===================== "HAPPY BIRTHDAY CHINU" SECTION ===================== -->
+  <section id="chinu-birthday" class="section chinu-section reveal">
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <img
+      src="images/chinu-bg-letter.png"
+      alt="A painted wildflower meadow at golden sunset, with 'Happy Birthday Chinu' written across it in a warm cream script, and a wax-sealed letter resting among the flowers."
+      class="chinu-bg-image">
+    <button class="envelope-hotspot" id="envelopeHotspot" aria-label="Open the letter"></button>
+  </section>
+
+  <!-- ===================== BABY PHOTO COLLAGE SECTION ===================== -->
+  <section id="baby-photos" class="section baby-section reveal">
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <div class="photo-collage" id="photoCollage">
+      <!-- .photo-card elements are generated here by script.js from the babyPhotos array -->
+    </div>
+    <div class="collage-text-anchor">
+      <p class="collage-text">No matter how much you grow, you will always be my <span class="script">chinu babyfingers babyboy.</span></p>
+    </div>
+
+    <button class="reveal-butterfly-hotspot" id="revealHotspot" aria-label="See something hidden">
+      <svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true">
+        <g class="wing wing-left">
+          <path d="M32 22 C20 4, 2 8, 4 24 C6 36, 20 34, 32 26 Z" fill="currentColor" opacity="0.92"/>
+          <path d="M32 26 C22 34, 8 40, 10 50 C12 58, 24 54, 32 42 Z" fill="currentColor" opacity="0.75"/>
+        </g>
+        <g class="wing wing-right">
+          <path d="M32 22 C44 4, 62 8, 60 24 C58 36, 44 34, 32 26 Z" fill="currentColor" opacity="0.92"/>
+          <path d="M32 26 C42 34, 56 40, 54 50 C52 58, 40 54, 32 42 Z" fill="currentColor" opacity="0.75"/>
+        </g>
+        <line x1="32" y1="18" x2="32" y2="46" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </section>
+
+  <!-- ===================== OUR VIDEO SECTION (vintage TV) ===================== -->
+  <section id="our-video" class="section our-video-section reveal">
+    <div class="tv-frame">
+      <img src="images/our-video-tv.jpg" alt="A vintage wooden console television in a cosy retro living room" class="tv-bg-image">
+      <div class="tv-screen">
+        <video controls playsinline preload="metadata" controlsList="nofullscreen nodownload noremoteplayback">
+          <source src="videos/our-video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LETTERS FROM FRIENDS SECTION ===================== -->
+  <section id="friend-letters" class="section letters-section reveal">
+    <div class="letters-bg" aria-hidden="true"></div>
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <p class="letters-title">letters, just for you</p>
+    <div class="letters-grid" id="lettersGrid">
+      <!-- envelope cards are generated here by script.js from the friendLetters array -->
+    </div>
+  </section>
+
+  <!-- ===================== FRIEND LETTER LIGHTBOX ===================== -->
+  <div class="letter-lightbox" id="letterLightbox" aria-hidden="true">
+    <div class="letter-lightbox-bg" aria-hidden="true"></div>
+
+    <button class="letter-close" id="letterLightboxClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+        <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="letter-lightbox-content">
+      <p class="letter-lightbox-name" id="letterLightboxName"></p>
+      <div class="letter-lightbox-viewer" id="letterLightboxViewer">
+        <!-- an <img> or <iframe> is injected here by script.js depending on the letter type -->
+      </div>
+      <a class="letter-lightbox-openlink" id="letterLightboxOpenLink" target="_blank" rel="noopener">open full letter ↗</a>
+    </div>
+  </div>
+
+  <!-- ===================== LETTER OVERLAY ===================== -->
+  <div class="letter-overlay" id="letterOverlay" aria-hidden="true">
+    <video
+      class="letter-video-bg"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true">
+      <source src="videos/letter-bg.mp4" type="video/mp4">
+    </video>
+    <div class="letter-vignette" aria-hidden="true"></div>
+
+    <button class="letter-close" id="letterClose" aria-label="Close the letter">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+        <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="letter-card" id="letterCard">
+      <!-- the letter text goes here later -->
+    </div>
+  </div>
+
+  <!-- ===================== "STILL IN THERE" REVEAL OVERLAY ===================== -->
+  <div class="reveal-overlay" id="revealOverlay" aria-hidden="true">
+    <div class="reveal-overlay-bg" aria-hidden="true"></div>
+
+    <button class="letter-close" id="revealClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+        <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="reveal-moment">
+      <div class="reveal-photo-block">
+        <div class="reveal-frame">
+          <div class="reveal-stage" id="revealStage">
+            <img class="reveal-img reveal-img-base" src="images/reveal/now.jpg" alt="Chinu now" draggable="false">
+            <img class="reveal-img reveal-img-hidden" id="revealHiddenImg" src="images/reveal/baby.jpg" alt="" draggable="false">
+          </div>
+        </div>
+        <p class="reveal-caption">still in there somewhere.</p>
+      </div>
+
+      <div class="reveal-note">
+        <p class="reveal-note-open">To my perfect baby,</p>
+        <p>Happy birthday, love. You are 22 today, and I couldn't be more proud of you. Aunty tells me how good a boy you were as a little baby, and you still are the same — the kindest, calmest, sweetest, cutest person I know.</p>
+        <p>I wish I'd known you as a child so we could have played ghar-ghar together. But guess what, I'll play ghar-ghar with you for the rest of our lives instead, hehe :)</p>
+        <p>Chinmay, I am so proud of the person you are. And to me, you'll always be that little Chinu baby going to school in uniform, even when you're big boy and going to office. I know baby Chinmay would be so proud to see you now.</p>
+        <p class="reveal-note-close">You will always be my little baby, pretty.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== BACKGROUND MUSIC ===================== -->
+  <audio id="bgMusic" src="audio/theme-song.mp3" loop preload="auto"></audio>
+  <button class="music-toggle is-muted" id="musicToggle" aria-label="Play or pause background music" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+      <path d="M9 18V5l11-2v13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="17" cy="16" r="3" stroke="currentColor" stroke-width="1.6"/>
+    </svg>
+  </button>
+
+  <script src="script.js?v=20260706b"></script>
+</body>
+</html>
